@@ -1,0 +1,22 @@
+title: Brocade FOS (REST API): Certificates (incl. TruFOS & HTTPS)
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors installed certificates on Brocade Fabric OS switches and directors
+ via the native REST API ({brocade-security/security-certificate} merged with TruFOS
+ certificate entries from {brocade-license/license}).
+
+ It extracts expiration dates from explicit {valid-to}/{expiration-date} fields,
+ Brocade OpenSSL {certificate-verbose} output, or PEM-encoded X.509 certificates, and
+ alerts when remaining validity drops below configured thresholds or when a certificate
+ has expired. Remaining validity days are configured via
+ {Brocade FOS REST Certificates (incl. TruFOS)}.
+
+item:
+ The certificate entity/type identifier (for example {HTTPS} or {TRUFOS}).
+
+discovery:
+ One service {Certificate <item>} is created for each installed certificate.
+ Certificate Signing Requests (CSRs) and empty/uninstalled slots are skipped.

@@ -1,0 +1,21 @@
+title: Brocade FOS (REST API): Switch Licenses (Optional)
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This optional check monitors installed Brocade Fabric OS switch licenses via the
+ native REST API ({brocade-license/license}). To enable it, select the
+ {Switch Licenses (optional)} section in the {Brocade FOS REST API} special agent rule.
+
+ It reports installed features, Ports-on-Demand (POD) capacity consumption, and
+ monitors expiration dates for time-based licenses. Thresholds for remaining validity
+ days can be configured via {Brocade FOS REST Switch Licenses}.
+
+item:
+ The Brocade license key/name.
+
+discovery:
+ One service {License <item>} is created per installed non-TruFOS license when the
+ optional {licenses} section is enabled. TruFOS entries are excluded here because they
+ are monitored by {brocade_fos_rest_certificates}.

@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in brocade_fos_rest
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please make sure you remove any passwords, session tokens, internal hostnames, or serial numbers before posting logs.
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Plugin Version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: checkmk_version
+    attributes:
+      label: Checkmk Version & Edition
+      placeholder: e.g. 2.4.0p20 Raw / Enterprise
+    validations:
+      required: true
+  - type: input
+    id: fos_version
+    attributes:
+      label: Brocade Hardware & Fabric OS Version
+      placeholder: e.g. Brocade G720 / X7-4, FOS v9.2.1a (VF enabled/disabled)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the Bug
+      description: What happened vs. what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Debug Output / Crash Report
+      description: Output of `cmk -nv <host>` or agent `--debug` (redact hostnames/serials if needed).
+      render: shell
+    validations:
+      required: false

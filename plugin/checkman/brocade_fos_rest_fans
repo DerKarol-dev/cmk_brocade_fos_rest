@@ -1,0 +1,19 @@
+title: Brocade FOS (REST API): Cooling Fans
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors fan units of Brocade Fabric OS switches and directors via the
+ native REST API ({brocade-fru/fan}).
+
+ It evaluates operational state, airflow direction, and rotational speed (RPM).
+ Lower and upper RPM levels can be configured via {Brocade FOS REST Fans}.
+
+item:
+ The fan unit number.
+
+discovery:
+ One service {Fan <item>} is created per populated fan unit.
+ Units reporting {absent} or {vacant} are skipped by default and can be enabled via
+ {Brocade FOS REST Hardware, Sensor & Virtual Fabric Discovery}.

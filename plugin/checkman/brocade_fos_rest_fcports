@@ -1,0 +1,27 @@
+title: Brocade FOS (REST API): Fibre Channel Ports
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors Fibre Channel ports on Brocade Fabric OS switches and directors
+ via the native REST API ({brocade-interface/fibrechannel} and
+ {brocade-interface/fibrechannel-statistics}).
+
+ It evaluates operational and physical port state, port alias, port type, link speed,
+ neighbor WWN, RX/TX throughput, peak bandwidth utilization, frame rates, and error
+ rates (CRC errors, Class-3 discards, link failures, loss of sync, encoding disparity
+ errors, and BB-credit zero).
+
+ Monitoring states for disabled or No_Light ports as well as error and utilization
+ thresholds can be configured via {Brocade FOS REST Fibre Channel Ports}.
+
+item:
+ The Fibre Channel port name (e.g. {0/0} or {1/0}), prefixed with {FID <id>} when
+ Virtual Fabrics are enabled.
+
+discovery:
+ One service {FC Port <item>} is created per populated FC port.
+ Empty unpopulated slots ({no-module} and {offline}) are always skipped.
+ Persistent-disabled ports are excluded by default and can be enabled via
+ {Brocade FOS REST FC Port & SFP Discovery}.

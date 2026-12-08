@@ -1,0 +1,21 @@
+title: Brocade FOS (REST API): Director Blades
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors hardware blades in Brocade Fabric OS directors via the native
+ REST API ({brocade-fru/blade}).
+
+ It reports the blade model, type, operational state, FC port count, power consumption
+ (with metric), serial number, part number, and firmware version. Enabled/online blades
+ report {OK}, degraded/marginal/testing/disabled/vacant blades report {WARN}, and all
+ other states report {CRIT}.
+
+item:
+ The chassis slot label ({Slot <slot-number>}).
+
+discovery:
+ One service {Blade <item>} is created per populated blade slot.
+ Slots reporting {absent} or {vacant} are skipped by default and can be enabled via
+ {Brocade FOS REST Hardware, Sensor & Virtual Fabric Discovery}.

@@ -1,0 +1,107 @@
+services:
+  cmk-dev:
+    image: docker.io/checkmk/check-mk-community:2.5.0p20
+    container_name: cmk-dev
+    hostname: cmk-dev
+    ports:
+      - "127.0.0.1:8080:5000"
+    environment:
+      CMK_SITE_ID: cmk
+      CMK_PASSWORD: cmkadmin
+      TZ: Europe/Berlin
+    tmpfs:
+      - /opt/omd/sites/cmk/tmp:rw,mode=1777
+    volumes:
+      - cmk-sites:/omd/sites
+      - ../plugin:/workspace/plugin:rw
+      - ../dist:/workspace/dist:rw
+    networks:
+      - brocade-lab
+    restart: unless-stopped
+
+  cmk-23:
+    image: docker.io/checkmk/check-mk-raw:2.3.0-latest
+    container_name: cmk-23
+    hostname: cmk-23
+    ports:
+      - "127.0.0.1:8081:5000"
+    environment:
+      CMK_SITE_ID: cmk
+      CMK_PASSWORD: cmkadmin
+      TZ: Europe/Berlin
+    tmpfs:
+      - /opt/omd/sites/cmk/tmp:rw,mode=1777
+    volumes:
+      - cmk-23-sites:/omd/sites
+      - ../plugin:/workspace/plugin:rw
+      - ../dist:/workspace/dist:rw
+    networks:
+      - brocade-lab
+    restart: unless-stopped
+
+  cmk-24:
+    image: docker.io/checkmk/check-mk-raw:2.4.0-latest
+    container_name: cmk-24
+    hostname: cmk-24
+    profiles:
+      - cmk24
+    ports:
+      - "127.0.0.1:8082:5000"
+    environment:
+      CMK_SITE_ID: cmk
+      CMK_PASSWORD: cmkadmin
+      TZ: Europe/Berlin
+    tmpfs:
+      - /opt/omd/sites/cmk/tmp:rw,mode=1777
+    volumes:
+      - cmk-24-sites:/omd/sites
+      - ../plugin:/workspace/plugin:rw
+      - ../dist:/workspace/dist:rw
+    networks:
+      - brocade-lab
+    restart: unless-stopped
+
+  brocade-sim-91:
+    build:
+      context: ../simulator
+      dockerfile: Containerfile
+    container_name: brocade-sim-91
+    hostname: brocade-sim-91
+    ports:
+      - "127.0.0.1:8441:443"
+    environment:
+      SIM_PROFILE: fos91_g720
+      SIM_HOSTNAME: brocade-sim-91
+      SIM_USER: monitoring
+      SIM_PASSWORD: brocade123
+      SIM_PORT: "443"
+    networks:
+      - brocade-lab
+    restart: unless-stopped
+
+  brocade-sim-92:
+    build:
+      context: ../simulator
+      dockerfile: Containerfile
+    container_name: brocade-sim-92
+    hostname: brocade-sim-92
+    ports:
+      - "127.0.0.1:8442:443"
+    environment:
+      SIM_PROFILE: fos92_x7
+      SIM_HOSTNAME: brocade-sim-92
+      SIM_USER: monitoring
+      SIM_PASSWORD: brocade123
+      SIM_PORT: "443"
+    networks:
+      - brocade-lab
+    restart: unless-stopped
+
+volumes:
+  cmk-sites:
+  cmk-23-sites:
+  cmk-24-sites:
+
+networks:
+  brocade-lab:
+    driver: bridge

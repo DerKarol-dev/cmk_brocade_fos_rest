@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Checkmk Special Agent entrypoint for Brocade FOS REST API."""
+
+import sys
+
+from cmk_addons.plugins.brocade_fos_rest.special_agents.agent_brocade_fos_rest import main
+
+if __name__ == "__main__":
+    sys.exit(main())

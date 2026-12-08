@@ -1,0 +1,27 @@
+name: Feature Request
+description: Suggest a new check, FOS endpoint, or improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / Problem
+      description: Describe what you want to monitor or improve.
+    validations:
+      required: true
+  - type: textarea
+    id: endpoint
+    attributes:
+      label: Relevant Brocade FOS REST Endpoint / Schema (optional)
+      description: If applicable, mention the FOS version and REST endpoint (e.g. `/rest/running/...`) plus an anonymized JSON example.
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Context
+      description: Expected service name, thresholds, or graphs.
+    validations:
+      required: false

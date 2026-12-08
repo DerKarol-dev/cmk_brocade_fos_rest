@@ -1,0 +1,24 @@
+title: Brocade FOS (REST API): SFP / Media Transceivers
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors optical SFP/QSFP transceivers of Brocade Fabric OS switches and
+ directors via the native REST API ({brocade-media/media-rdp}).
+
+ Optical RX and TX power are displayed and graphed in both microwatts ({µW}) and
+ {dBm}. Additionally, transceiver temperature, laser bias current (mA), supply voltage (V),
+ vendor/serial metadata, and FOS 9.1/9.2 RDP optical link-loss attenuation (dB) are
+ reported.
+
+ Switch hardware thresholds, offline-port suppression, and custom RX/TX power or
+ temperature thresholds can be configured via {Brocade FOS REST SFP / Media Transceivers}.
+
+item:
+ The Fibre Channel port name, prefixed with {FID <id>} when Virtual Fabrics are enabled.
+
+discovery:
+ One service {SFP <item>} is created per discovered transceiver.
+ Persistent-disabled ports are excluded by default and can be enabled via
+ {Brocade FOS REST FC Port & SFP Discovery}.

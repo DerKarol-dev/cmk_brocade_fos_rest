@@ -1,0 +1,15 @@
+title: Brocade FOS (REST API): Chassis Information
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors general chassis information of Brocade Fabric OS (FOS 9.1, 9.2+)
+ Fibre Channel switches and directors via the native Brocade REST API.
+
+ It displays the product name, Fabric OS firmware version, REST API version,
+ serial number, part number, chassis WWN, and Virtual Fabrics status (including
+ discovered Fabric IDs).
+
+discovery:
+ One service {Chassis} is created if chassis data is returned by the special agent.

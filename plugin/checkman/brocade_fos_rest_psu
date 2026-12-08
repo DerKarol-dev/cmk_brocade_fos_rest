@@ -1,0 +1,20 @@
+title: Brocade FOS (REST API): Power Supplies (PSU)
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors power supply units (PSUs) of Brocade Fabric OS switches and
+ directors via the native REST API ({brocade-fru/power-supply}).
+
+ It evaluates operational state, power consumption and load percentage, input voltage,
+ and PSU temperature (when supported by the hardware). Upper thresholds for load and
+ temperature can be configured via {Brocade FOS REST Power Supplies}.
+
+item:
+ The PSU unit number.
+
+discovery:
+ One service {PSU <item>} is created per populated power supply slot.
+ Slots reporting {absent} or {vacant} are skipped by default and can be enabled via
+ {Brocade FOS REST Hardware, Sensor & Virtual Fabric Discovery}.

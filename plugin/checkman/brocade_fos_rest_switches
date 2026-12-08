@@ -1,0 +1,21 @@
+title: Brocade FOS (REST API): Logical Switch & Fabric Status
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors the operational status, domain ID, principal/subordinate role,
+ fabric membership, and uptime of Brocade Fabric OS logical switches via the native
+ REST API.
+
+ The check reports {OK} when the switch is online, {WARN} in testing or unknown state,
+ and {CRIT} when offline.
+
+item:
+ The logical switch user-friendly name, prefixed with {FID <id>} when Virtual Fabrics
+ are enabled.
+
+discovery:
+ One service {Switch <item>} is created for each discovered logical switch.
+ When Virtual Fabrics are enabled, offline or disabled Virtual Fabrics are excluded
+ by default and can be enabled via {Brocade FOS REST Hardware, Sensor & Virtual Fabric Discovery}.

@@ -1,0 +1,16 @@
+title: Brocade FOS (REST API): System Resources (CPU, Memory, Flash)
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors CPU utilization, memory utilization, and flash storage usage
+ of Brocade Fabric OS switches and directors via the native REST API
+ ({brocade-maps/system-resources}).
+
+ Upper warning and critical thresholds for CPU, memory, and flash utilization can
+ be configured via the ruleset {Brocade FOS REST System Resources}.
+
+discovery:
+ One service {System Resources} is created if system resource metrics are returned
+ by the special agent.

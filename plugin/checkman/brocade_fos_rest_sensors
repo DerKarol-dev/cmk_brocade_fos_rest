@@ -1,0 +1,20 @@
+title: Brocade FOS (REST API): Temperature Sensors
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors temperature sensors of Brocade Fabric OS switches and directors
+ via the native REST API ({brocade-fru/sensor}).
+
+ It evaluates the hardware sensor state and the current temperature in degrees Celsius.
+ Upper and lower temperature thresholds can be configured via
+ {Brocade FOS REST Temperature Sensors}.
+
+item:
+ The sensor identifier ({Slot <slot> Sensor <id>} or {Sensor <id>}).
+
+discovery:
+ One service {Temp <item>} is created per temperature sensor.
+ Sensors reporting {absent} or {vacant} are skipped by default and can be enabled via
+ {Brocade FOS REST Hardware, Sensor & Virtual Fabric Discovery}.

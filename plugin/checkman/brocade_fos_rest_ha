@@ -1,0 +1,16 @@
+title: Brocade FOS (REST API): High Availability (HA) Status
+agents: brocade_fos_rest
+catalog: hw/storagehw/brocade
+license: GPLv2
+distribution: brocade_fos_rest
+description:
+ This check monitors the High Availability (HA) and Control Processor (CP)
+ redundancy status of Brocade Fabric OS switches and directors via the native REST API.
+
+ On switches without HA enabled (single CP), the check reports {OK} with the active CP.
+ On HA-enabled directors, it checks heartbeat status, HA synchronization ({CRIT} if
+ heartbeat is down or not synchronized), and standby CP health ({OK} for healthy,
+ {WARN} for degraded/marginal, {CRIT} otherwise).
+
+discovery:
+ One service {HA Status} is created if HA status data is returned by the special agent.
