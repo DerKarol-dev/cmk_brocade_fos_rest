@@ -58,10 +58,14 @@ def _parameter_form() -> Dictionary:
                 required=False,
                 parameter_form=SingleChoice(
                     title=Title("Protocol"),
+                    help_text=Help(
+                        "Always use HTTPS in production. HTTP transmits credentials in plaintext "
+                        "via Basic Auth and requires adjusting the TCP port below (e.g. to 80)."
+                    ),
                     prefill=DefaultValue("https"),
                     elements=[
                         SingleChoiceElement(name="https", title=Title("HTTPS (recommended)")),
-                        SingleChoiceElement(name="http", title=Title("HTTP")),
+                        SingleChoiceElement(name="http", title=Title("HTTP (insecure, testing only)")),
                     ],
                 ),
             ),

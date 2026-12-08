@@ -374,8 +374,11 @@ def _sfp_form() -> Dictionary:
             "ignore_offline_ports": DictElement(
                 required=False,
                 parameter_form=BooleanChoice(
-                    title=Title("Ignore low RX power on offline ports"),
-                    label=Label("Do not alert on low RX optical power if the port is offline"),
+                    title=Title("Ignore low optical power (RX/TX) on offline ports"),
+                    label=Label(
+                        "Do not alert on low RX/TX optical power if the port is offline "
+                        "(upper thresholds remain active)"
+                    ),
                     prefill=DefaultValue(True),
                 ),
             ),

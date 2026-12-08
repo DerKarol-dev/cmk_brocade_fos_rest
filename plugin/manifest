@@ -50,7 +50,7 @@
     },
     'name': 'brocade_fos_rest',
     'title': 'Brocade FOS REST-API Monitoring',
-    'version': '1.0.0',
+    'version': '1.0.1',
     'version.min_required': '2.3.0',
     'version.packaged': '2.3.0',
     'version.usable_until': None,

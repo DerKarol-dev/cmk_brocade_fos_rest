@@ -695,12 +695,23 @@ class BrocadeFOSClient:
         if status_code == 200:
             try:
                 data = json.loads(raw_text)
-            except ValueError:
+            except ValueError as exc:
+                if not optional:
+                    raise RuntimeError(
+                        f"GET {resource} returned invalid JSON payload (HTTP 200)."
+                    ) from exc
+                self._log(f"  -> Optional resource {resource} returned invalid JSON.")
                 return None
             if isinstance(data, dict) and "Response" in data:
-                return data["Response"]
+                resp_obj = data["Response"]
+                if isinstance(resp_obj, dict):
+                    return resp_obj
             if isinstance(data, dict):
                 return data
+            if not optional:
+                raise RuntimeError(
+                    f"GET {resource} returned unexpected non-object JSON payload (HTTP 200)."
+                )
             return None
 
         if status_code in (204, 400, 404) and optional:
@@ -1064,11 +1075,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 chassis_data = {}
             vf_enabled = _safe_bool(cached_chassis.get("vf_enabled"), False)
             raw_fids = cached_chassis.get("fids", [])
-            fids: list[int | None] = [int(f) for f in raw_fids] if vf_enabled and raw_fids else [None]
+            fids: list[int | None] = [int(f) for f in raw_fids] if raw_fids else [None]
         else:
             chassis_resp = client.get("brocade-chassis/chassis", optional=False)
-            raw_chassis = (chassis_resp or {}).get("chassis", {})
-            chassis_data = _pick_keys(raw_chassis, _CHASSIS_KEYS) if isinstance(raw_chassis, dict) else {}
+            raw_chassis = (chassis_resp or {}).get("chassis")
+            if not isinstance(raw_chassis, dict) or not raw_chassis:
+                raise RuntimeError(
+                    "GET brocade-chassis/chassis returned an empty or malformed chassis payload."
+                )
+            chassis_data = _pick_keys(raw_chassis, _CHASSIS_KEYS)
 
             vf_enabled, fids = _discover_fids(client, chassis_data, requested_fids)
             chassis_payload = {

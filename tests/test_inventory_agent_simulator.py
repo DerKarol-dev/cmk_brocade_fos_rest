@@ -126,3 +126,78 @@ def test_simulator_profiles_all_scenarios(profile_name: str) -> None:
         assert "media-rdp" in prof.get_media_rdp()["Response"]
         assert "security-certificate" in prof.get_security_certificates()["Response"]
         assert "license" in prof.get_licenses()["Response"]
+
+
+def test_client_get_mandatory_raises_on_invalid_json(monkeypatch: pytest.MonkeyPatch) -> None:
+    """HTTP 200 with malformed JSON on a mandatory endpoint must raise RuntimeError."""
+    import types
+
+    client = BrocadeFOSClient("switch01", "user", "pass", verify_ssl=False)
+
+    class _FakeResp:
+        status_code = 200
+        headers: dict[str, str] = {"Content-Type": "application/yang-data+json"}
+        _content_consumed = False
+
+        def __init__(self, body: bytes) -> None:
+            self._body = body
+            self.raw = types.SimpleNamespace(stream=lambda _n, decode_content=False: iter([self._body]))
+
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            pass
+
+    monkeypatch.setattr(client.session, "get", lambda *a, **kw: _FakeResp(b"<html>not json</html>"))
+    assert client.get("brocade-fru/fan", optional=True) is None
+    with pytest.raises(RuntimeError, match="invalid JSON"):
+        client.get("brocade-chassis/chassis", optional=False)
+
+
+def test_cached_chassis_preserves_manual_fids_when_vf_disabled(
+    tmp_path: object,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Cached chassis payload must keep explicit --vf-ids even if vf-enabled is False."""
+    import cmk_addons.plugins.brocade_fos_rest.special_agents.agent_brocade_fos_rest as agent_mod
+
+    monkeypatch.setenv("OMD_ROOT", str(tmp_path))
+    requested_vf_ids: list[int | None] = []
+
+    class _FakeClient:
+        def __init__(self, *_a: object, **_kw: object) -> None:
+            self.api_version = "1.24.0"
+            self.budget_exhausted = False
+            self.deadline = 9999999999.0
+
+        def _log(self, _msg: str) -> None:
+            pass
+
+        def login(self) -> None:
+            pass
+
+        def logout(self) -> None:
+            pass
+
+        def get(self, resource: str, *, vf_id: int | None = None, **_kw: object) -> dict[str, object] | None:
+            if resource == "brocade-chassis/chassis":
+                return {"chassis": {"product-name": "G720", "vf-enabled": False}}
+            if resource == "brocade-interface/fibrechannel":
+                requested_vf_ids.append(vf_id)
+                return {"fibrechannel": []}
+            return None
+
+    monkeypatch.setattr(agent_mod, "BrocadeFOSClient", _FakeClient)
+    argv = [
+        "--username", "monitoring",
+        "--password", "secret",
+        "--no-cert-check",
+        "--vf-ids", "5",
+        "--cache-ttl-static", "300",
+        "--sections", "chassis,fcports",
+        "switch01",
+    ]
+    assert agent_mod.main(argv) == 0
+    assert agent_mod.main(argv) == 0
+    assert requested_vf_ids == [5, 5]

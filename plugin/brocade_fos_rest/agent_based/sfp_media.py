@@ -192,17 +192,15 @@ def check_sfp(
             )
 
         if is_offline and ignore_offline:
-            yield Metric("brocade_fos_rest_sfp_rx_power_uw", rx_uw)
-            yield Result(state=State.OK, summary=f"RX: {_render_optical_power(rx_uw)} (port offline)")
-        else:
-            yield from check_levels(
-                rx_uw,
-                levels_lower=rx_lower,
-                levels_upper=rx_upper,
-                metric_name="brocade_fos_rest_sfp_rx_power_uw",
-                render_func=_render_optical_power,
-                label="RX",
-            )
+            rx_lower = None
+        yield from check_levels(
+            rx_uw,
+            levels_lower=rx_lower,
+            levels_upper=rx_upper,
+            metric_name="brocade_fos_rest_sfp_rx_power_uw",
+            render_func=_render_optical_power,
+            label="RX (port offline)" if (is_offline and ignore_offline) else "RX",
+        )
 
     # TX Optical Power (µW primary + dBm metric & display)
     if tx_uw is not None:
@@ -224,17 +222,15 @@ def check_sfp(
             )
 
         if is_offline and ignore_offline:
-            yield Metric("brocade_fos_rest_sfp_tx_power_uw", tx_uw)
-            yield Result(state=State.OK, summary=f"TX: {_render_optical_power(tx_uw)} (port offline)")
-        else:
-            yield from check_levels(
-                tx_uw,
-                levels_lower=tx_lower,
-                levels_upper=tx_upper,
-                metric_name="brocade_fos_rest_sfp_tx_power_uw",
-                render_func=_render_optical_power,
-                label="TX",
-            )
+            tx_lower = None
+        yield from check_levels(
+            tx_uw,
+            levels_lower=tx_lower,
+            levels_upper=tx_upper,
+            metric_name="brocade_fos_rest_sfp_tx_power_uw",
+            render_func=_render_optical_power,
+            label="TX (port offline)" if (is_offline and ignore_offline) else "TX",
+        )
 
     # SFP Temperature
     if temp_c is not None:
@@ -276,7 +272,5 @@ check_plugin_brocade_fos_rest_sfp = CheckPlugin(
     check_default_parameters={
         "use_switch_thresholds": True,
         "ignore_offline_ports": True,
-        "rx_power_uw_lower": ("fixed", (300.0, 100.0)),
-        "tx_power_uw_lower": ("fixed", (300.0, 100.0)),
     },
 )

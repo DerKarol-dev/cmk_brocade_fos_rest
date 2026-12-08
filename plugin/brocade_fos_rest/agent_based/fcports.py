@@ -238,7 +238,9 @@ def check_fcports(
         yield Result(state=State.OK, summary=f"Out: {render.iobandwidth(out_bps)}")
 
     if speed > 0 and in_bps is not None and out_bps is not None:
-        max_bytes_sec = speed / 8.0
+        # Fibre Channel effective payload rate is ~100 MB/s per nominal Gbps
+        # (8G ≈ 800 MB/s, 16G ≈ 1600 MB/s, 32G ≈ 3200 MB/s, 64G ≈ 6400 MB/s)
+        max_bytes_sec = speed / 10.0
         peak_util = (max(in_bps, out_bps) / max_bytes_sec) * 100.0
         yield from check_levels(
             peak_util,

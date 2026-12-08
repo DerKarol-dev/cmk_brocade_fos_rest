@@ -189,3 +189,78 @@ def test_sfp_uw_and_dbm_metrics_and_offline_suppression() -> None:
     # Offline port suppresses low RX and low TX alerts
     offline_out = [r for r in check_sfp("FID 10 2/1", params, section) if isinstance(r, Result)]
     assert all(r.state == State.OK for r in offline_out)
+
+
+def test_sfp_uses_switch_hardware_lower_thresholds_by_default() -> None:
+    """Default params must honor switch-reported lower thresholds (e.g. 450 uW alarm)."""
+    params = check_plugin_brocade_fos_rest_sfp.check_default_parameters
+    assert params is not None
+    assert "rx_power_uw_lower" not in params
+    assert "tx_power_uw_lower" not in params
+
+    section = {
+        "0/0": {
+            "port_name": "0/0",
+            "port_state": "online",
+            "media": {
+                "rx-power": 400.0,
+                "tx-power": 600.0,
+                "low-warning-rx-power": 500.0,
+                "low-alarm-rx-power": 450.0,
+                "low-warning-tx-power": 300.0,
+                "low-alarm-tx-power": 200.0,
+            },
+        }
+    }
+    results = [r for r in check_sfp("0/0", params, section) if isinstance(r, Result)]
+    assert any(r.state == State.CRIT and "RX:" in r.summary for r in results)
+
+
+def test_sfp_offline_port_keeps_upper_thresholds_active() -> None:
+    """Offline ports ignore low RX/TX power, but still alert on excessive optical power."""
+    params = check_plugin_brocade_fos_rest_sfp.check_default_parameters
+    assert params is not None
+
+    section = {
+        "0/1": {
+            "port_name": "0/1",
+            "port_state": "offline",
+            "media": {
+                "rx-power": 1.0,
+                "tx-power": 2500.0,
+                "low-warning-rx-power": 158.5,
+                "low-alarm-rx-power": 79.4,
+                "high-warning-tx-power": 1584.9,
+                "high-alarm-tx-power": 1995.3,
+            },
+        }
+    }
+    results = [r for r in check_sfp("0/1", params, section) if isinstance(r, Result)]
+    rx_res = [r for r in results if r.summary.startswith("RX")]
+    tx_res = [r for r in results if r.summary.startswith("TX")]
+    assert rx_res and rx_res[0].state == State.OK
+    assert tx_res and tx_res[0].state == State.CRIT
+
+
+def test_fcports_utilization_uses_fc_payload_rate() -> None:
+    """16G FC full payload (~1600 MB/s) must report 100% utilization (CRIT)."""
+    params = check_plugin_brocade_fos_rest_fcports.check_default_parameters
+    assert params is not None
+
+    section = {
+        "0/0": {
+            "port": {
+                "name": "0/0",
+                "operational-status-string": "online",
+                "physical-state": "in-sync",
+                "is-enabled-state": True,
+                "port-type-string": "f-port",
+                "speed": 16_000_000_000,
+            },
+            "stats": {"in-rate": 1_600_000_000, "out-rate": 100_000_000},
+        }
+    }
+    out = list(check_fcports("0/0", params, section))
+    util_metrics = [m for m in out if isinstance(m, Metric) and m.name == "brocade_fos_rest_fc_util"]
+    assert util_metrics and util_metrics[0].value == 100.0
+    assert any(isinstance(r, Result) and r.state == State.CRIT and "Peak Util" in r.summary for r in out)

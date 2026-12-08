@@ -9,7 +9,7 @@ Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric O
 - **Package Name:** `brocade_fos_rest`
 - **Title:** `Brocade FOS REST-API Monitoring`
 - **Author:** DerKarol
-- **Version:** `1.0.0`
+- **Version:** `1.0.1`
 - **Minimum Checkmk Version:** `2.3.0` (tested on Checkmk **2.3**, **2.4**, and **2.5**; compatible with Raw/Community, Enterprise/Pro, and Cloud/Ultimate editions)
 - **Namespace:** `local/lib/python3/cmk_addons/plugins/brocade_fos_rest/`
 - **Repository:** <https://github.com/DerKarol-dev/cmk_brocade_fos_rest>
@@ -30,12 +30,12 @@ Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric O
 ## Installation & Setup
 
 1. Download the latest `brocade_fos_rest-<version>.mkp` from [GitHub Releases](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/releases) (or the Checkmk Exchange).
-2. Install and enable the package via **Setup → Maintenance → Extension packages** (or CLI: `mkp add brocade_fos_rest-1.0.0.mkp && mkp enable brocade_fos_rest 1.0.0`).
+2. Install and enable the package via **Setup → Maintenance → Extension packages** (or CLI: `mkp add brocade_fos_rest-1.0.1.mkp && mkp enable brocade_fos_rest 1.0.1`).
 3. Create a rule under **Setup → Agents → Other integrations → Brocade FOS REST API**:
    - **Important:** Always restrict the rule under **Conditions** (*Explicit hosts*, a dedicated *Folder*, or *Host tags/labels*) to your Brocade switches! Without a host condition, Checkmk applies the special agent to all hosts in the folder and replaces the standard Checkmk agent.
    - **Least-privilege switch account:** Create a dedicated **read-only** monitoring user on the Brocade switch (e.g. role `user` with `Security=O` if HTTPS certificate inspection is desired) — never use `admin`. Store the password in the **Checkmk Password Store**.
    - **TLS & Internal CAs:** Certificate verification (`verify_ssl=True`) is enabled by default and automatically trusts CAs configured under **Setup → General → Global Settings → Trusted certificate authorities for SSL**. If Checkmk hosts use short names while switch certificates use FQDNs, configure the optional **DNS domain suffix** in the rule.
-   - **Live vs. Optional Caching:** All sections (including SFPs) are queried **live by default** (`0s`). Optional caching (`cache_ttl_sfp`, `cache_ttl_static`) can be enabled per rule for very large directors.
+   - **Live vs. Optional Caching:** All sections (including SFPs) are queried **live by default** (`0s`). Optional caching (`cache_ttl_sfp`, `cache_ttl_static`) can be enabled per rule for very large directors to reduce API request volume and runtime; a live REST login still occurs whenever live sections (FRUs, HA, FC ports, switches) are enabled.
 4. On your Brocade switch hosts, set **Checkmk agent / API integrations** to **`Configured API integrations, no Checkmk agent`** (and **SNMP** to **`No SNMP`**).
 5. Run **Service discovery** and activate changes.
 
@@ -112,16 +112,16 @@ pytest -v
 
 ```bash
 podman exec -u cmk cmk-23 bash -lc '
-  mkp disable brocade_fos_rest 1.0.0 2>/dev/null || true
-  mkp remove brocade_fos_rest 1.0.0 2>/dev/null || true
+  mkp disable brocade_fos_rest 1.0.1 2>/dev/null || true
+  mkp remove brocade_fos_rest 1.0.1 2>/dev/null || true
   rm -rf ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest &&
   mkdir -p ~/local/lib/python3/cmk_addons/plugins ~/local/share/check_mk/checkman &&
   cp -r /workspace/plugin/brocade_fos_rest ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest &&
   cp /workspace/plugin/checkman/* ~/local/share/check_mk/checkman/ &&
   chmod +x ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest &&
   mkp package /workspace/plugin/manifest &&
-  cp ~/var/check_mk/packages_local/brocade_fos_rest-1.0.0.mkp /workspace/dist/brocade_fos_rest-1.0.0.mkp &&
-  chmod 644 /workspace/dist/brocade_fos_rest-1.0.0.mkp
+  cp ~/var/check_mk/packages_local/brocade_fos_rest-1.0.1.mkp /workspace/dist/brocade_fos_rest-1.0.1.mkp &&
+  chmod 644 /workspace/dist/brocade_fos_rest-1.0.1.mkp
 '
 ```
 

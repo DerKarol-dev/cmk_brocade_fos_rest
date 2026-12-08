@@ -5,6 +5,19 @@ All notable changes to `brocade_fos_rest` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+- **SFP Hardware Thresholds (`sfp_media.py`):** Removed hardcoded default lower optical power levels (`300/100 µW`) from `check_default_parameters` so switch-reported transceiver warning/alarm thresholds are honored out-of-the-box when `Use SFP hardware thresholds from switch` is enabled (custom lower levels can still be set via the ruleset, where `300/100 µW` remains prefilled as a convenience suggestion).
+- **SFP Offline Port Handling (`sfp_media.py`, `rulesets/check_parameters.py`):** `Ignore low optical power (RX/TX) on offline ports` now suppresses only lower optical power thresholds while keeping upper thresholds active, and updated the UI label to accurately reflect RX/TX behavior.
+- **FC Port Utilization Calculation (`fcports.py`):** Switched effective payload bandwidth calculation from `speed / 8` to Fibre Channel's actual `speed / 10` payload rate (e.g. 16G ≈ 1,600 MB/s, 32G ≈ 3,200 MB/s, 64G ≈ 6,400 MB/s) so peak utilization reaches 100% under real full load.
+- **Chassis Cache with Manual `--vf-ids` (`agent_brocade_fos_rest.py`):** Restoring cached chassis metadata now preserves manually configured `--vf-ids` even when `vf-enabled` is `false`.
+- **Malformed Chassis Response Handling (`agent_brocade_fos_rest.py`):** Invalid or non-JSON HTTP 200 responses on mandatory (`optional=False`) endpoints such as `brocade-chassis/chassis` now raise a clear error instead of exiting with code 0 and an empty chassis section.
+
+### Changed
+- **HTTP Protocol Warning (`rulesets/special_agent.py`):** Added an explicit security warning on the `Protocol` option noting that HTTP transmits credentials in plaintext and requires adjusting the TCP port manually.
+- **Documentation (`README.md`):** Clarified that optional caching reduces API request volume and runtime on large directors while live sections still perform a REST login.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
