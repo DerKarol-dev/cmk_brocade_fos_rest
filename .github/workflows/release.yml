@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python 3.12 & run unit tests
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -30,27 +30,23 @@ jobs:
         run: |
           mkdir -p dist
           chmod 777 dist
-          docker run --rm \
+          docker run --rm -i \
             -v "${PWD}/plugin:/workspace/plugin:ro" \
             -v "${PWD}/dist:/workspace/dist:rw" \
             docker.io/checkmk/check-mk-raw:2.3.0-latest \
-            bash -lc '
-              set -euo pipefail
-              omd create --no-tmpfs cmk >/dev/null
-              su - cmk -c "
-                set -euo pipefail
-                mkdir -p ~/local/lib/python3/cmk_addons/plugins ~/local/share/check_mk/checkman
-                cp -r /workspace/plugin/brocade_fos_rest ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest
-                cp /workspace/plugin/checkman/* ~/local/share/check_mk/checkman/
-                chmod +x ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest
-                mkp package /workspace/plugin/manifest
-                MKP_PATH=\$(ls -1 ~/var/check_mk/packages_local/brocade_fos_rest-*.mkp | head -n1)
-                cp \"\$MKP_PATH\" /workspace/dist/
-                chmod 644 /workspace/dist/*.mkp
-                cmk -M brocade_fos_rest_chassis >/dev/null
-                cmk -M brocade_fos_rest_sfp >/dev/null
-              "
-            '
+            su - cmk -s /bin/bash <<'EOF'
+          set -euo pipefail
+          mkdir -p ~/local/lib/python3/cmk_addons/plugins ~/local/share/check_mk/checkman
+          cp -r /workspace/plugin/brocade_fos_rest ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest
+          cp /workspace/plugin/checkman/* ~/local/share/check_mk/checkman/
+          chmod +x ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest
+          mkp package /workspace/plugin/manifest
+          MKP_PATH=$(ls -1 ~/var/check_mk/packages_local/brocade_fos_rest-*.mkp | head -n1)
+          cp "$MKP_PATH" /workspace/dist/
+          chmod 644 /workspace/dist/*.mkp
+          cmk -M brocade_fos_rest_chassis >/dev/null
+          cmk -M brocade_fos_rest_sfp >/dev/null
+          EOF
 
       - name: Audit MKP archive & generate SHA256
         run: |
