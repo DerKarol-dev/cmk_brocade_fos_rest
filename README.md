@@ -1,4 +1,4 @@
-# Brocade FOS REST-API Monitoring (`brocade_fos_rest`)
+# Checkmk Plugin Brocade FOS REST-API Monitoring (`brocade_fos_rest`)
 
 [![CI](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/actions/workflows/ci.yml/badge.svg)](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/DerKarol-dev/cmk_brocade_fos_rest)](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/releases)
