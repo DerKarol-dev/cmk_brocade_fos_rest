@@ -519,7 +519,12 @@ class SwitchProfile:
             else:
                 phys_state = "no-light" if has_sfp else "no-module"
 
-            if port_name == "0/8" and self.scenario == "degraded":
+            slot2_down = self.is_director and self.scenario == "critical" and port_name.startswith("2/")
+            if slot2_down:
+                cur_op = "faulty"
+                phys_state = "port-fault"
+                is_enabled = True
+            elif port_name == "0/8" and self.scenario == "degraded":
                 cur_op = "offline"
                 phys_state = "no-light"
                 is_enabled = True
@@ -558,7 +563,8 @@ class SwitchProfile:
         elapsed = self._elapsed()
         result = []
         for idx, (port_name, _alias, op_str, port_type, speed, _has_sfp, _n) in enumerate(cfg["ports"]):
-            is_up = op_str == "online" and not (idx == 1 and self.scenario == "critical")
+            slot2_down = self.is_director and self.scenario == "critical" and port_name.startswith("2/")
+            is_up = op_str == "online" and not (idx == 1 and self.scenario == "critical") and not slot2_down
             # Dynamic realistic throughput based on speed & port index
             base_bps = (speed / 8.0) * (0.18 + 0.05 * (idx % 4)) if is_up else 0.0
             if port_type == "e-port" and is_up:
@@ -636,7 +642,14 @@ class SwitchProfile:
             voltage_mv = round(3310.0 + (idx % 3) * 8.0, 1)
             current_ma = round(7.2 + idx * 0.25, 2)
 
-            if idx == 1 and self.scenario == "degraded":
+            slot2_down = self.is_director and self.scenario == "critical" and port_name.startswith("2/")
+            if slot2_down:
+                rx_uw = 0.0
+                tx_uw = 0.0
+                temp_c = 25.0
+                current_ma = 0.0
+                voltage_mv = 0.0
+            elif idx == 1 and self.scenario == "degraded":
                 rx_uw = 118.4  # ~ -9.27 dBm (low RX warning)
                 temp_c = 67.5
             elif idx == 1 and self.scenario == "critical":

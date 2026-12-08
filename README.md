@@ -27,6 +27,22 @@ Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric O
 
 ---
 
+## Screenshots
+
+### Brocade X7-4 Director (FOS 9.2, Virtual Fabrics, Blades, TruFOS — Lab `critical` Scenario)
+![Brocade X7-4 Director Services](docs/screenshots/X7-4_sim.png)
+
+### Brocade G720 Switch (FOS 9.1 — Lab `degraded` Scenario)
+![Brocade G720 Switch Services](docs/screenshots/G720_sim.png)
+
+### SFP Optical Power Details & Dual Graphs (µW & dBm + RDP Link Loss)
+![SFP Optical Power Graphs in uW and dBm](docs/screenshots/sfp_graph.png)
+
+### Special Agent Configuration Rule
+![Brocade FOS REST API Special Agent Rule](docs/screenshots/brocade_rule.png)
+
+---
+
 ## Installation & Setup
 
 1. Download the latest `brocade_fos_rest-<version>.mkp` from [GitHub Releases](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/releases) (or the Checkmk Exchange).
@@ -59,6 +75,7 @@ Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric O
 | `License <item>` *(opt-in)* | `brocade_fos_rest_licenses` | Installed features, POD capacity, time-based license expiry | *Brocade FOS REST Switch Licenses* |
 
 - **HW/SW Inventory (`brocade_fos_rest`):** Populates `hardware.system`, `software.os` (Brocade Fabric OS), `hardware.components.modules` (populated director blades), and `networking.transceivers` (SFPs incl. serials, wavelengths, and RX/TX power in µW & dBm).
+- **SFP Optical Thresholds:** By default, transceiver warning/alarm thresholds reported by the Brocade switch are evaluated (`Use SFP hardware thresholds from switch`). You can override them at any time via **Brocade FOS REST SFP / Media Transceivers** (e.g. custom lower RX/TX levels such as `300 / 100 µW`). On offline ports, only lower optical thresholds are suppressed while upper thresholds remain active. Disabling switch thresholds without configuring custom levels disables optical threshold alerting (graphing only).
 - **Clean Discovery Defaults:** Empty blade/PSU/fan/sensor slots (`absent`/`vacant`), offline Virtual Fabrics, unpopulated FC ports (`no-module`), `persistent-disable` ports, and empty certificate slots/CSRs are automatically skipped by default (configurable via discovery rulesets).
 
 ---
