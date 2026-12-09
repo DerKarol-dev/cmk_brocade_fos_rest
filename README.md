@@ -4,6 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/DerKarol-dev/cmk_brocade_fos_rest)](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/releases)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](LICENSE)
 
+Hey Guys, since Checkmk does not officially support switch monitoring via REST API—relying instead on SNMP, which can cause high CPU load—I decided to build a custom plugin. It queries the switch's REST API directly without requiring SANnav.
 Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric OS (FOS 9.1, 9.2+)** Fibre Channel switches and directors natively via the YANG/JSON REST API — **100% REST API, no SNMP required**.
 
 - **Package Name:** `brocade_fos_rest`
