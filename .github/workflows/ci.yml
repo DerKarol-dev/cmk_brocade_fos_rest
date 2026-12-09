@@ -34,22 +34,22 @@ jobs:
           fi
           echo "Static security scan clean."
 
-      - name: Verify manifest file completeness
+      - name: Verify manifest file completeness & no legacy paths
         run: |
           python3 - <<'PY'
           import ast, pathlib, sys
           manifest = ast.literal_eval(pathlib.Path("plugin/manifest").read_text(encoding="utf-8"))
+          legacy_parts = sorted(set(manifest["files"]) - {"cmk_addons_plugins"})
+          if legacy_parts:
+              print("Deprecated legacy package parts found in plugin/manifest:", legacy_parts)
+              sys.exit(1)
           missing = []
           for rel in manifest["files"].get("cmk_addons_plugins", []):
               p = pathlib.Path("plugin") / rel
               if not p.is_file():
                   missing.append(str(p))
-          for rel in manifest["files"].get("checkman", []):
-              p = pathlib.Path("plugin/checkman") / rel
-              if not p.is_file():
-                  missing.append(str(p))
           if missing:
               print("Missing files referenced in plugin/manifest:", missing)
               sys.exit(1)
-          print("All manifest files present.")
+          print("All manifest files present and using modern cmk_addons_plugins layout.")
           PY

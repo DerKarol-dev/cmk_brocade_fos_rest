@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONTAINER_CLI="${CONTAINER_CLI:-podman}"
 PLUGIN_DIR="${PLUGIN_DIR:-$REPO_ROOT/plugin/brocade_fos_rest}"
-MKP_FILE="${MKP_FILE:-$REPO_ROOT/dist/brocade_fos_rest-1.0.1.mkp}"
+MKP_FILE="${MKP_FILE:-$REPO_ROOT/dist/brocade_fos_rest-1.0.2.mkp}"
 AGENT="~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest"
 
 PASS_COUNT=0

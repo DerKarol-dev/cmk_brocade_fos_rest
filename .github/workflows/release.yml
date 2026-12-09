@@ -36,9 +36,8 @@ jobs:
             docker.io/checkmk/check-mk-raw:2.3.0-latest \
             su - cmk -s /bin/bash <<'EOF'
           set -euo pipefail
-          mkdir -p ~/local/lib/python3/cmk_addons/plugins ~/local/share/check_mk/checkman
+          mkdir -p ~/local/lib/python3/cmk_addons/plugins
           cp -r /workspace/plugin/brocade_fos_rest ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest
-          cp /workspace/plugin/checkman/* ~/local/share/check_mk/checkman/
           chmod +x ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest
           mkp package /workspace/plugin/manifest
           MKP_PATH=$(ls -1 ~/var/check_mk/packages_local/brocade_fos_rest-*.mkp | head -n1)
@@ -52,6 +51,10 @@ jobs:
         run: |
           MKP_FILE=$(ls -1 dist/brocade_fos_rest-*.mkp | head -n1)
           echo "Auditing $MKP_FILE"
+          if tar -tzf "$MKP_FILE" | grep -q "^checkman\.tar$"; then
+            echo "Deprecated legacy checkman.tar found in MKP archive!"
+            exit 1
+          fi
           INNER_LIST=$(tar -xzOf "$MKP_FILE" cmk_addons_plugins.tar | tar -tvf -)
           if echo "$INNER_LIST" | grep -qE "(\.pyc|__pycache__|^.{8}w)"; then
             echo "Found .pyc or world-writable file in MKP archive!"

@@ -9,7 +9,7 @@ Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric O
 - **Package Name:** `brocade_fos_rest`
 - **Title:** `Brocade FOS REST-API Monitoring`
 - **Author:** DerKarol
-- **Version:** `1.0.1`
+- **Version:** `1.0.2`
 - **Minimum Checkmk Version:** `2.3.0` (tested on Checkmk **2.3**, **2.4**, and **2.5**; compatible with Raw/Community, Enterprise/Pro, and Cloud/Ultimate editions)
 - **Namespace:** `local/lib/python3/cmk_addons/plugins/brocade_fos_rest/`
 - **Repository:** <https://github.com/DerKarol-dev/cmk_brocade_fos_rest>
@@ -46,7 +46,7 @@ Modern Checkmk 2.3+ Extension Package (`.mkp`) for monitoring **Brocade Fabric O
 ## Installation & Setup
 
 1. Download the latest `brocade_fos_rest-<version>.mkp` from [GitHub Releases](https://github.com/DerKarol-dev/cmk_brocade_fos_rest/releases) (or the Checkmk Exchange).
-2. Install and enable the package via **Setup → Maintenance → Extension packages** (or CLI: `mkp add brocade_fos_rest-1.0.1.mkp && mkp enable brocade_fos_rest 1.0.1`).
+2. Install and enable the package via **Setup → Maintenance → Extension packages** (or CLI: `mkp add brocade_fos_rest-1.0.2.mkp && mkp enable brocade_fos_rest 1.0.2`).
 3. Create a rule under **Setup → Agents → Other integrations → Brocade FOS REST API**:
    - **Important:** Always restrict the rule under **Conditions** (*Explicit hosts*, a dedicated *Folder*, or *Host tags/labels*) to your Brocade switches! Without a host condition, Checkmk applies the special agent to all hosts in the folder and replaces the standard Checkmk agent.
    - **Least-privilege switch account:** Create a dedicated **read-only** monitoring user on the Brocade switch (e.g. role `user` with `Security=O` if HTTPS certificate inspection is desired) — never use `admin`. Store the password in the **Checkmk Password Store**.
@@ -129,16 +129,15 @@ pytest -v
 
 ```bash
 podman exec -u cmk cmk-23 bash -lc '
-  mkp disable brocade_fos_rest 1.0.1 2>/dev/null || true
-  mkp remove brocade_fos_rest 1.0.1 2>/dev/null || true
+  mkp disable brocade_fos_rest 1.0.2 2>/dev/null || true
+  mkp remove brocade_fos_rest 1.0.2 2>/dev/null || true
   rm -rf ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest &&
-  mkdir -p ~/local/lib/python3/cmk_addons/plugins ~/local/share/check_mk/checkman &&
+  mkdir -p ~/local/lib/python3/cmk_addons/plugins &&
   cp -r /workspace/plugin/brocade_fos_rest ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest &&
-  cp /workspace/plugin/checkman/* ~/local/share/check_mk/checkman/ &&
   chmod +x ~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest &&
   mkp package /workspace/plugin/manifest &&
-  cp ~/var/check_mk/packages_local/brocade_fos_rest-1.0.1.mkp /workspace/dist/brocade_fos_rest-1.0.1.mkp &&
-  chmod 644 /workspace/dist/brocade_fos_rest-1.0.1.mkp
+  cp ~/var/check_mk/packages_local/brocade_fos_rest-1.0.2.mkp /workspace/dist/brocade_fos_rest-1.0.2.mkp &&
+  chmod 644 /workspace/dist/brocade_fos_rest-1.0.2.mkp
 '
 ```
 

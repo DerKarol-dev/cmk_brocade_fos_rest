@@ -5,6 +5,11 @@ All notable changes to `brocade_fos_rest` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-09
+
+### Fixed
+- **Checkman Manual Page Location (`plugin/manifest`, `checkman/`):** Moved all 12 checkman manual pages from the deprecated legacy `local/share/check_mk/checkman/` package part into the modern Checkmk 2.3+ add-on layout (`local/lib/python3/cmk_addons/plugins/brocade_fos_rest/checkman/`). This eliminates the Checkmk 2.3/2.4 deprecation warnings in *Extension packages* / *Analyze configuration* ("Check man page uses an API (legacy)...") and ensures `cmk -M` resolves all manual pages on Checkmk 2.3, 2.4, and 2.5.
+
 ## [1.0.1] - 2026-12-08
 
 ### Fixed

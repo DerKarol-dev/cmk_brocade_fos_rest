@@ -201,3 +201,20 @@ def test_cached_chassis_preserves_manual_fids_when_vf_disabled(
     assert agent_mod.main(argv) == 0
     assert agent_mod.main(argv) == 0
     assert requested_vf_ids == [5, 5]
+
+
+def test_manifest_uses_modern_checkman_path_only() -> None:
+    """Checkman pages must live under cmk_addons_plugins (never legacy 'checkman' part)."""
+    import ast
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parent.parent
+    manifest = ast.literal_eval((repo_root / "plugin" / "manifest").read_text(encoding="utf-8"))
+    files = manifest["files"]
+
+    assert set(files.keys()) == {"cmk_addons_plugins"}
+    addon_files = files["cmk_addons_plugins"]
+    checkman_entries = [f for f in addon_files if f.startswith("brocade_fos_rest/checkman/")]
+    assert len(checkman_entries) == 12
+    for rel in addon_files:
+        assert (repo_root / "plugin" / rel).is_file(), f"Missing manifest file: {rel}"
