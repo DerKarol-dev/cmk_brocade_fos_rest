@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Special Agent ruleset for Brocade FOS REST API."""
 
 from __future__ import annotations
@@ -141,7 +143,7 @@ def _parameter_form() -> Dictionary:
                         "(useful if the Checkmk host uses a short alias while the switch's TLS "
                         "certificate SAN contains the FQDN)."
                     ),
-                    custom_validate=(validators.LengthInRange(min_value=1),),
+                    custom_validate=(validators.LengthInRange(min_value=1, max_value=253),),
                 ),
             ),
             "timeout": DictElement(
@@ -240,6 +242,12 @@ def _parameter_form() -> Dictionary:
                 parameter_form=MultipleChoice(
                     title=Title("Information sections to fetch"),
                     help_text=Help("Select which REST-API sections the special agent should collect."),
+                    custom_validate=(
+                        validators.LengthInRange(
+                            min_value=1,
+                            error_msg=Message("Select at least one section to fetch."),
+                        ),
+                    ),
                     prefill=DefaultValue(
                         [
                             "chassis",

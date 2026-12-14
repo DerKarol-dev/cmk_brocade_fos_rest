@@ -118,3 +118,15 @@ def test_switches_parse_discover_offline_filter_and_check() -> None:
 
     crit_out = list(check_switches("FID 20 sw-disabled", section))
     assert any(isinstance(x, Result) and x.state == State.CRIT for x in crit_out)
+
+    # Principal flag may also be returned as boolean/string 'true'
+    str_principal_section = {
+        "sw-bool": {
+            "vf_enabled": False,
+            "fid": None,
+            "switch": {"operational-status": "online", "domain-id": 1, "principal": "true"},
+            "fabric_members": [],
+        }
+    }
+    bool_out = [r for r in check_switches("sw-bool", str_principal_section) if isinstance(r, Result)]
+    assert bool_out and "Role: Principal" in bool_out[0].summary

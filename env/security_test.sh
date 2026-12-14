@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONTAINER_CLI="${CONTAINER_CLI:-podman}"
 PLUGIN_DIR="${PLUGIN_DIR:-$REPO_ROOT/plugin/brocade_fos_rest}"
-MKP_FILE="${MKP_FILE:-$REPO_ROOT/dist/brocade_fos_rest-1.0.2.mkp}"
+MKP_FILE="${MKP_FILE:-$REPO_ROOT/dist/brocade_fos_rest-1.0.3.mkp}"
 AGENT="~/local/lib/python3/cmk_addons/plugins/brocade_fos_rest/libexec/agent_brocade_fos_rest"
 
 PASS_COUNT=0
@@ -131,6 +131,8 @@ if ! INNER_LIST=$(tar -xzOf "$MKP_FILE" cmk_addons_plugins.tar 2>/dev/null | tar
   fail "Unable to read MKP archive ($MKP_FILE)!"
 elif echo "$INNER_LIST" | grep -qE "(\.pyc|__pycache__|^.{8}w)"; then
   fail "Found .pyc or world-writable file in MKP archive!"
+elif ! echo "$INNER_LIST" | grep -qE "^-.{2}x.*brocade_fos_rest/libexec/agent_brocade_fos_rest$"; then
+  fail "Special agent binary in MKP archive is missing executable permission!"
 elif tar -xzOf "$MKP_FILE" cmk_addons_plugins.tar | grep -qa "brocade123"; then
   fail "Found test password inside MKP archive!"
 else

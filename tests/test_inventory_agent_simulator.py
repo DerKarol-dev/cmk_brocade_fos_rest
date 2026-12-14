@@ -204,8 +204,9 @@ def test_cached_chassis_preserves_manual_fids_when_vf_disabled(
 
 
 def test_manifest_uses_modern_checkman_path_only() -> None:
-    """Checkman pages must live under cmk_addons_plugins (never legacy 'checkman' part)."""
+    """Checkman pages must live under cmk_addons_plugins and manifest must match all plugin files."""
     import ast
+    import os
     from pathlib import Path
 
     repo_root = Path(__file__).resolve().parent.parent
@@ -218,3 +219,13 @@ def test_manifest_uses_modern_checkman_path_only() -> None:
     assert len(checkman_entries) == 12
     for rel in addon_files:
         assert (repo_root / "plugin" / rel).is_file(), f"Missing manifest file: {rel}"
+
+    actual_files = {
+        p.relative_to(repo_root / "plugin").as_posix()
+        for p in (repo_root / "plugin" / "brocade_fos_rest").rglob("*")
+        if p.is_file() and "__pycache__" not in p.parts and not p.name.endswith(".pyc")
+    }
+    assert actual_files == set(addon_files)
+
+    libexec_bin = repo_root / "plugin" / "brocade_fos_rest" / "libexec" / "agent_brocade_fos_rest"
+    assert os.access(libexec_bin, os.X_OK), "Special agent entrypoint must be executable"

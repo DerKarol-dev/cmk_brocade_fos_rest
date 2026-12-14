@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """SFP / Media Transceiver check plugin displaying BOTH µW and dBm optical power."""
 
 from __future__ import annotations

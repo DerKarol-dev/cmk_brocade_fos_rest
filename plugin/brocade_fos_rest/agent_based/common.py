@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Shared helpers for Brocade FOS agent-based check plugins."""
 
 from __future__ import annotations

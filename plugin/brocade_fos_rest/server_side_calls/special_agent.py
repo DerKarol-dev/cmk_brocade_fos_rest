@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Server-side call definition for the Brocade FOS REST API special agent."""
 
 from __future__ import annotations

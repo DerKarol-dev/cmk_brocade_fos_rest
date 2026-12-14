@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Chassis, HA, System Resources, and Logical Switch check plugins."""
 
 from __future__ import annotations
@@ -269,7 +271,7 @@ def check_switches(item: str, section: dict[str, dict[str, Any]]) -> CheckResult
     op_label, op_state = _SW_OP_STATUS.get(op_code or -1, (f"state({op_raw})", State.WARN))
     domain_id = sw.get("domain-id", "?")
     fabric_name = sw.get("fabric-user-friendly-name") or "n/a"
-    principal = "Principal" if safe_int(sw.get("principal")) == 1 else "Subordinate"
+    principal = "Principal" if safe_bool(sw.get("principal"), False) else "Subordinate"
     uptime = safe_float(sw.get("up-time"))
     wwn = sw.get("name", "unknown")
     member_names = [

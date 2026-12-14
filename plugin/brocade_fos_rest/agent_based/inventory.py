@@ -1,4 +1,8 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """HW/SW Inventory plugin for Brocade FOS switches (Chassis, Blades, FC Ports, SFPs)."""
+
+from __future__ import annotations
 
 from typing import Any
 

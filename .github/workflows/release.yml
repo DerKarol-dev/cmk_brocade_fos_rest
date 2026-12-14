@@ -60,6 +60,10 @@ jobs:
             echo "Found .pyc or world-writable file in MKP archive!"
             exit 1
           fi
+          if ! echo "$INNER_LIST" | grep -qE "^-.{2}x.*brocade_fos_rest/libexec/agent_brocade_fos_rest$"; then
+            echo "Special agent binary in MKP archive is not executable!"
+            exit 1
+          fi
           if tar -xzOf "$MKP_FILE" cmk_addons_plugins.tar | grep -qa "brocade123"; then
             echo "Found test password inside MKP archive!"
             exit 1

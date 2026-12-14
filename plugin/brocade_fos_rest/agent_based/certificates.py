@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Certificate check plugin (incl. Brocade TruFOS and HTTPS certificates)."""
 
 from __future__ import annotations

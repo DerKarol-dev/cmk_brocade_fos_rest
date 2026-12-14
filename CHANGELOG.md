@@ -5,6 +5,16 @@ All notable changes to `brocade_fos_rest` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-14
+
+### Fixed
+- **Special Agent Executable Permissions (`libexec/agent_brocade_fos_rest`):** Set mode `0755` (`+x`) directly in the repository and enforce executable-bit verification in CI, unit tests, and release MKP audits.
+- **Ruleset Validation (`rulesets/special_agent.py`):** Require at least one selected section when overriding `Information sections to fetch` (prevents silently falling back to all sections on empty selection) and cap `custom_host` length to 253 characters.
+- **Principal Switch Role Parsing (`agent_based/chassis_system.py`):** Use `safe_bool` when evaluating `principal` so boolean/string (`"true"`) values are recognized in addition to numeric `1`.
+
+### Changed
+- **Checkmk Exchange Readiness:** Added GPLv2 (`SPDX-License-Identifier: GPL-2.0-or-later`) headers to all packaged plugin files, aligned package docstring to Checkmk 2.3+, updated manifest description to include optional Switch Licenses, polished `README.md`, and added Checkmk Exchange upload documentation (`docs/CHECKMK_EXCHANGE.md`).
+
 ## [1.0.2] - 2026-12-09
 
 ### Fixed

@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Check parameter rulesets for Brocade FOS REST API plugins."""
 
 from __future__ import annotations

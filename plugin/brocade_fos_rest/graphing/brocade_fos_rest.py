@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Metrics, graphs, and perfometers for Brocade FOS REST API monitoring."""
 
 from __future__ import annotations

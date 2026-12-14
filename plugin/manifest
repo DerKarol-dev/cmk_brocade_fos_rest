@@ -8,7 +8,8 @@
         'Logical Switches, Director Blades, Power Supplies, Fans, '
         'Temperature Sensors, Fibre Channel Ports (throughput, frames, error '
         'rates), SFP/Media Transceivers (optical RX/TX power in both µW and dBm '
-        'with graphs), Certificates (incl. TruFOS), and HW/SW Inventory.'
+        'with graphs), Certificates (incl. TruFOS), optional Switch Licenses, '
+        'and HW/SW Inventory.'
     ),
     'download_url': 'https://github.com/DerKarol-dev/cmk_brocade_fos_rest',
     'files': {
@@ -48,7 +49,7 @@
     },
     'name': 'brocade_fos_rest',
     'title': 'Brocade FOS REST-API Monitoring',
-    'version': '1.0.2',
+    'version': '1.0.3',
     'version.min_required': '2.3.0',
     'version.packaged': '2.3.0',
     'version.usable_until': None,

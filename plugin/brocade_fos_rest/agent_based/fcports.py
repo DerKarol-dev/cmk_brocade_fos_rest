@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Fibre Channel Port check plugin (status, throughput, frames, and error rates)."""
 
 from __future__ import annotations

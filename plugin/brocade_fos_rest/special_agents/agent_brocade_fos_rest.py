@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Special Agent for monitoring Brocade FOS Fibre Channel switches via REST API.
 
 Supports Brocade FOS 9.1, 9.2+ (and prepared for FOS 10.0 API versioning),

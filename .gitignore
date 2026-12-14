@@ -15,6 +15,7 @@ env.local/
 
 # Built MKP packages (distributed via GitHub Releases & Checkmk Exchange)
 dist/*.mkp
+dist/*.sha256
 
 # Local working notes & OS/editor artifacts
 STATUS.md

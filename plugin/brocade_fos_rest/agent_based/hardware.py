@@ -1,3 +1,5 @@
+# Copyright (C) 2026 DerKarol
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Hardware FRU check plugins: Blades, Power Supplies, Fans, and Temperature Sensors."""
 
 from __future__ import annotations
