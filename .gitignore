@@ -13,7 +13,7 @@ htmlcov/
 venv/
 env.local/
 
-# Built MKP packages (distributed via GitHub Releases & Checkmk Exchange)
+# Built MKP packages (distributed via GitHub Releases)
 dist/*.mkp
 dist/*.sha256
 

@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Principal Switch Role Parsing (`agent_based/chassis_system.py`):** Use `safe_bool` when evaluating `principal` so boolean/string (`"true"`) values are recognized in addition to numeric `1`.
 
 ### Changed
-- **Checkmk Exchange Readiness:** Added GPLv2 (`SPDX-License-Identifier: GPL-2.0-or-later`) headers to all packaged plugin files, aligned package docstring to Checkmk 2.3+, updated manifest description to include optional Switch Licenses, polished `README.md`, and added Checkmk Exchange upload documentation (`docs/CHECKMK_EXCHANGE.md`).
+- **Package Hygiene & Documentation:** Added GPLv2 (`SPDX-License-Identifier: GPL-2.0-or-later`) headers to all packaged plugin files, aligned package docstring to Checkmk 2.3+, updated manifest description to include optional Switch Licenses, and polished `README.md`.
 
 ## [1.0.2] - 2026-12-09
 
